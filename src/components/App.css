@@ -1,0 +1,196 @@
+/* =========================================================
+   FILE: src/App.css
+   MAP:
+   [CSS-0] Theme variables (easy color swaps)
+   [CSS-1] Page + layout
+   [CSS-2] Profile panel
+   [CSS-3] Composer
+   [CSS-4] Feed
+   [CSS-5] Bottom row container
+   [CSS-6] Mini panels
+   ========================================================= */
+
+/* [CSS-0] THEME — tweak colors here */
+:root {
+  --bg: #140a1e;                 /* page background */
+  --panel: #2a1742;              /* card/panel fill */
+  --panel-2: #311d52;            /* slight variant */
+  --text: #efeaf6;               /* primary text */
+  --muted: #bcaed8;              /* secondary text */
+  --accent: #b14cff;             /* neon pink/purple */
+  --accent-2: #6ee7ff;           /* neon cyan */
+  --ring: rgba(177, 76, 255, .55); /* outer glow */
+  --ok: #77ffa1;
+  --danger: #ff6b8b;
+
+  /* sizing */
+  --radius: 14px;
+  --gap: 18px;
+  --panel-pad: 18px;
+  --shadow: 0 0 32px var(--ring);
+}
+
+/* --- tiny reset */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font: 16px/1.35 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+        "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 1200px at 20% 10%, #2d0a52 0%, var(--bg) 60%);
+}
+
+/* utilities */
+.hidden-input { display: none; }
+.label { font-size: 0.875rem; color: var(--muted); margin-bottom: 6px; display:block; }
+.input {
+  width: 100%; background: #1b1030; color: var(--text);
+  border: 1px solid #3d2a63; border-radius: 10px; padding: 10px 12px;
+  outline: none;
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(177,76,255,.25); }
+
+.title { margin: 0; font-size: 1.25rem; }
+.subtle { color: var(--muted); font-size: 0.9rem; }
+.truncate { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* [CSS-1] PAGE + LAYOUT */
+.page {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.area {
+  width: min(1100px, 100%);
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: 1fr;
+}
+
+/* panel base */
+.panel {
+  background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+  border-radius: var(--radius);
+  padding: var(--panel-pad);
+  box-shadow: var(--shadow);
+  border: 1px solid #3e2767;
+}
+
+/* [CSS-2] PROFILE PANEL */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: var(--gap);
+  align-items: center;
+}
+.avatar-frame {
+  position: relative;
+  width: 100px; height: 100px;
+  border-radius: 16px;
+  background: #1b1030;
+  border: 2px solid #51307e;
+  display: grid; place-items: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+.avatar-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-emoji { font-size: 40px; }
+.avatar-initials {
+  font-weight: 800; letter-spacing: .5px; color: var(--accent-2); font-size: 28px;
+}
+.edit-chip {
+  position: absolute; bottom: 6px; left: 6px;
+  font-size: 12px; color: var(--bg);
+  background: var(--accent);
+  padding: 2px 8px; border-radius: 999px;
+}
+.profile-fields .hint { color: var(--muted); margin-top: 6px; }
+
+/* [CSS-3] COMPOSER */
+.composer-form { display: grid; gap: 12px; }
+.row {
+  display: flex; align-items: center; gap: 12px; justify-content: space-between;
+}
+.textarea-wrap { position: relative; }
+.textarea {
+  width: 100%; min-height: 110px; resize: vertical;
+  color: var(--text); background: #1b1030;
+  border: 1px solid #3d2a63; border-radius: 12px;
+  padding: 12px 12px 38px 12px; outline: none;
+}
+.textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(177,76,255,.25); }
+.textarea-status {
+  position: absolute; bottom: 8px; left: 12px;
+  color: var(--muted); font-size: 0.85rem;
+}
+.attach {
+  display: inline-flex; align-items: center; gap: 8px; color: var(--muted);
+  padding: 6px 8px; border-radius: 10px; border: 1px dashed #503678;
+}
+.icon { filter: drop-shadow(0 0 8px rgba(177,76,255,.55)); }
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent) 0%, #7a35ff 100%);
+  border: none; color: white; padding: 10px 14px;
+  border-radius: 10px; cursor: pointer; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 8px 24px rgba(177,76,255,.35);
+}
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+/* [CSS-4] FEED */
+.feed { display: grid; gap: 12px; margin-top: 10px; }
+.post {
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  gap: 12px;
+  align-items: start;
+  background: #1c1131;
+  border: 1px solid #3e2767;
+  border-radius: 12px;
+  padding: 10px;
+}
+.post-left { display: grid; place-items: start; }
+.post-avatar {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: #140a26; border: 1px solid #51307e;
+  display: grid; place-items: center; overflow: hidden;
+}
+.post-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.post-body { min-width: 0; }
+.post-head { display: flex; gap: 10px; align-items: baseline; }
+.post-head .stamp { color: var(--muted); font-size: 0.85rem; }
+.post-text { margin: 6px 0 0 0; white-space: pre-wrap; }
+
+.icon-btn {
+  background: transparent; border: none; color: var(--danger);
+  font-size: 18px; cursor: pointer; line-height: 1;
+  padding: 6px; border-radius: 8px;
+}
+.icon-btn:hover { background: rgba(255,107,139,.08); }
+
+/* [CSS-5] BOTTOM ROW CONTAINER */
+.bottom-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+.mini-title { margin: 0 0 8px 0; font-weight: 700; }
+.tips { margin: 6px 0 0 16px; color: var(--muted); }
+.tips li { margin: 6px 0; }
+
+/* [CSS-6] MINI PANELS (C/D + anything small for SLOT B) */
+.panel.mini {
+  min-height: 120px;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+/* responsive tweak for narrow screens */
+@media (max-width: 900px) {
+  .profile-grid { grid-template-columns: 80px 1fr; }
+  .bottom-row { grid-template-columns: 1fr; }
+}
